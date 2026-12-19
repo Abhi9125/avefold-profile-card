@@ -5,190 +5,218 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Abhishek Singh — Software Development Engineer</title>
   <style>
-    * { box-sizing: border-box }
     :root {
       color-scheme: light;
-      --page: #eff5fc;
-      --dot: #d7e3f1;
-      --card: white;
-      --text: #142341;
-      --secondary: #536580;
-      --line: #e2e9f3;
-      --chip: #f5f8fc;
-      --sky: #70b7ff;
-      --horizon: #ffefd2;
+      --page: #f3f6f6;
+      --card: #fff;
+      --ink: #172126;
+      --body: #516069;
+      --muted: #62717a;
+      --line: #e2e8e9;
+      --surface: #f6f8f9;
+      --accent: #08746b;
+      --tint: #dcf5ef;
+      --ring: #b7e6db;
+      --shadow: 0 16px 44px #142c320d, 0 2px 6px #142c3205;
     }
+
     :root.dark {
       color-scheme: dark;
-      --page: #0b1323;
-      --dot: #1b2a40;
-      --card: #17243a;
-      --text: #f4f7ff;
-      --secondary: #b6c6df;
-      --line: #334662;
-      --chip: #22334e;
-      --sky: #111945;
-      --horizon: #9567ae;
+      --page: #101416;
+      --card: #1b2125;
+      --ink: #f4f7f8;
+      --body: #becad0;
+      --muted: #9eafb7;
+      --line: #323c41;
+      --surface: #252d32;
+      --accent: #76dfcb;
+      --tint: #183f3c;
+      --ring: #2f615b;
+      --shadow: 0 16px 44px #0003, 0 2px 6px #0001;
     }
+
+    * { box-sizing: border-box }
+
     body {
       margin: 0;
       min-height: 100vh;
       min-height: 100svh;
       display: grid;
       place-items: center;
-      padding: 24px 16px;
-      background: radial-gradient(var(--dot) 1px, transparent 1.2px) center / 20px 20px var(--page);
-      color: var(--text);
+      padding: 20px 16px;
+      background: var(--page);
+      color: var(--ink);
       font: 1rem/1.5 system-ui, sans-serif;
     }
+
     main {
       position: relative;
-      width: min(100%, 440px);
+      width: min(100%, 28rem);
       min-width: 0;
-      overflow: hidden;
+      padding: 40px 32px 34px;
       text-align: center;
       background: var(--card);
-      border-radius: 26px;
-      box-shadow: 0 22px 60px #122d581c, 0 4px 12px #122d580a;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
     }
-    .cover { display: block; width: 100% }
-    .dark .mountains { filter: brightness(.6) }
-    .night, .dark .day { display: none }
-    .dark .night { display: inline }
+
     button {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 16px;
+      right: 16px;
       display: grid;
       place-items: center;
       width: 44px;
       height: 44px;
-      background: var(--card);
-      color: var(--text);
-      border: none;
+      padding: 0;
+      background: var(--surface);
+      color: var(--body);
+      border: 1px solid var(--line);
       border-radius: 50%;
-      box-shadow: 0 2px 8px #122d5826;
       cursor: pointer;
     }
-    button:hover { transform: scale(1.06) }
-    button:focus-visible { outline: 3px solid #ffae29; outline-offset: 3px }
+
+    .night, .dark .day { display: none }
+    .dark .night { display: inline }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+
     .avatar {
-      position: relative;
-      display: block;
-      width: min(32%, 132px);
-      margin: -15% auto 0;
-      border: 6px solid var(--card);
+      display: grid;
+      place-items: center;
+      width: 96px;
+      aspect-ratio: 1;
+      margin: 0 auto 20px;
+      color: var(--accent);
+      background: var(--tint);
+      border: 4px solid var(--card);
       border-radius: 50%;
-      background: #c6e4ff;
-      overflow: hidden;
+      box-shadow: 0 0 0 2px var(--ring);
     }
-    h1 { font-size: clamp(1.7rem, 7vw, 2.1rem); letter-spacing: -.04em; line-height: 1.2; margin: 14px 0 5px }
-    p { margin: 0 5%; color: var(--secondary); text-wrap: balance }
-    .role { font-size: 1.08rem; font-weight: 500 }
-    .bio { margin: 12px auto 0; width: 88%; max-width: 22rem; font-size: .95rem }
-    section { margin: 28px 6% 34px }
+
+    .avatar svg { width: 64% }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.6875rem, 7vw, 2rem);
+      font-weight: 650;
+      letter-spacing: -.025em;
+      line-height: 1.2;
+    }
+
+    p { margin: 0; text-wrap: balance }
+
+    .role {
+      margin-top: 6px;
+      font-size: 1rem;
+      font-weight: 550;
+      color: var(--accent);
+    }
+
+    .bio {
+      margin: 16px auto 0;
+      max-width: 22rem;
+      color: var(--body);
+      font-size: .96875rem;
+      line-height: 1.6;
+    }
+
+    section { margin-top: 28px }
+
     h2 {
       display: flex;
       align-items: center;
       gap: 14px;
-      font-size: .72rem;
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: .6875rem;
+      font-weight: 650;
       text-transform: uppercase;
-      letter-spacing: .15em;
-      color: var(--secondary);
-      margin: 0 0 18px;
+      letter-spacing: .13em;
     }
-    h2::before, h2::after { content: ""; flex: 1; height: 1px; background: var(--line) }
-    ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; margin: 0 }
+
+    h2::before, h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+    }
+
     li {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px;
-      background: var(--chip);
+      gap: 7px;
+      padding: 7px 12px;
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      font-size: .9rem;
-      font-weight: 600;
+      border-radius: 10px;
+      font-size: .875rem;
+      font-weight: 550;
     }
-    li svg { width: 21px; height: 21px }
+
+    li svg { width: 17px; height: 17px; color: var(--body) }
+
     @media (max-width: 470px) {
-      button { top: 8px; right: 8px }
-      section { margin-inline: 4% }
+      main { padding: 32px 18px 28px; border-radius: 20px }
+      button { top: 12px; right: 12px }
+      .avatar { width: 84px; margin-bottom: 18px }
+      .role, .bio { font-size: .9375rem }
+      section { margin-top: 24px }
       ul { gap: 6px }
-      li { font-size: .82rem; gap: 5px; padding: 9px 7px }
-      li svg { width: 17px; height: 17px }
+      li { font-size: .8125rem; padding: 7px 9px; gap: 5px }
+      li svg { width: 15px; height: 15px }
+    }
+
+    /* Keep the labels together when there isn't room for the icons. */
+    @media (max-width: 409px) {
+      li svg { display: none }
+      li { padding-inline: clamp(6px, 10vw - 26px, 12px) }
+    }
+
+    @media (hover: hover) {
+      button:hover {
+        color: var(--accent);
+        background: var(--tint);
+        border-color: var(--ring);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      body, main, button, .avatar, .role, .bio, h2, h2::before, h2::after, li, li svg {
+        transition: color .18s, background-color .18s, border-color .18s, box-shadow .18s;
+      }
+      button svg { transition: transform .18s }
+      button:active svg { transform: scale(.9) }
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      button:hover:not(:active) svg { transform: rotate(-12deg) }
     }
   </style>
 </head>
 <body>
   <main>
-    <svg class="cover" viewBox="0 0 440 174" aria-hidden="true">
-      <defs>
-        <linearGradient id="sky" x2="0" y2="1">
-          <stop stop-color="var(--sky)"/>
-          <stop offset=".8" stop-color="var(--horizon)"/>
-        </linearGradient>
-        <path id="pine" d="M0 0l-5 13 3-1-6 11 4-1-7 12 9-2v6h4v-6l9 2-7-12 4 1-6-11 3 1Z"/>
-        <g id="grove">
-          <use href="#pine" y="10"/>
-          <use href="#pine" x="13" y="3"/>
-          <use href="#pine" x="25" y="15"/>
-          <use href="#pine" x="36"/>
-          <use href="#pine" x="48" y="8"/>
-        </g>
-      </defs>
-      <path fill="url(#sky)" d="M0 0h440v174H0z"/>
-      <g class="day">
-        <circle cx="112" cy="62" r="27" fill="#fff4cc"/>
-        <path fill="#fff" opacity=".72" d="M0 46h24q9-16 25-6 15-2 21 6H0M260 61q7-7 20-6 16-21 37-5 15-3 25 11Z"/>
-        <path fill="none" stroke="#365885" stroke-width="2" stroke-linecap="round" d="M175 44q6 0 9 5 2-6 9-8m8-9q4 0 7 4 2-5 7-6m-5 24q4 0 6 3 2-4 6-5"/>
-      </g>
-      <g class="night" fill="#fff8dd">
-        <path d="M121 36a27 27 0 1 0 16 38 25 25 0 0 1-16-38"/>
-        <circle cx="34" cy="42" r="2"/><circle cx="78" cy="18" r="1"/>
-        <circle cx="164" cy="30" r="2"/><circle cx="209" cy="60" r="1"/>
-        <circle cx="267" cy="23" r="1.5"/><circle cx="297" cy="48" r="2"/>
-        <circle cx="358" cy="35" r="1"/><circle cx="240" cy="38" r="1"/>
-      </g>
-      <g class="mountains">
-        <path fill="#8bb4df" d="M0 89l55-27 74 41 40-24 17 6 44-20 67 38 64-34 79 34v71H0Z"/>
-        <path fill="#588bcb" d="M0 71l43 22 24-5 113 44 91-42 25 8 69-36 75 31v81H0Z"/>
-        <path fill="#3267a6" d="M0 91Q96 115 164 150L315 112l45-9 80-27v98H0Z"/>
-        <g fill="#204e87">
-          <use href="#grove" x="66" y="118"/><use href="#grove" x="111" y="126"/>
-          <use href="#grove" x="279" y="124"/><use href="#grove" x="326" y="112"/>
-          <path d="M0 112L214 164 440 102v72H0Z"/>
-        </g>
-        <g fill="#123664">
-          <use href="#grove" transform="translate(4 76) scale(1.9)"/>
-          <use href="#grove" transform="translate(87 123) scale(1.1)"/>
-          <use href="#grove" transform="translate(347 78) scale(2)"/>
-          <use href="#grove" x="300" y="134"/>
-          <path d="M0 125l170 49H0M440 116l-178 58h178"/>
-        </g>
-      </g>
-    </svg>
     <button type="button" aria-label="Dark mode" aria-pressed="false">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path class="day" d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z"/>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="day" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/>
         <g class="night"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
       </svg>
     </button>
-    <svg class="avatar" viewBox="0 0 120 120" aria-hidden="true">
-      <g stroke="#192640" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-        <path fill="#3578ec" d="M11 124q4-22 24-27-14-19 25-18t25 18q20 5 24 27Z"/>
-        <path fill="#ffbd8e" d="M49 79v14l11 10 11-10V79"/>
-        <path fill="#ffbd8e" d="M30 52q-13-5-8 10 2 6 10 6 6 20 28 20t28-20q9 0 10-9 1-11-9-7V29H30Z"/>
-        <path fill="#24324b" d="M30 56Q18 37 29 27q-6-1-8-8 10 3 20-5 12-10 27-4l-3-6q16 1 18 13 19 2 7 38l-6-16-6-9Q62 43 42 36l-7 4Z"/>
-        <path fill="none" d="M39 26q10-9 22-8" stroke="#435371"/>
-        <g fill="#fff" fill-opacity=".32">
-          <rect x="34" y="48" width="22" height="18" rx="8"/>
-          <rect x="64" y="48" width="22" height="18" rx="8"/>
-        </g>
-        <path fill="none" d="M56 55q4-3 8 0M46 55v4m28-4v4M54 73q6 6 12 0M35 97l16 9m34-9-16 9"/>
-        <path stroke="white" d="M50 111v9m20-9v9"/>
-      </g>
-    </svg>
+    <!-- AS monogram -->
+    <div class="avatar" aria-hidden="true">
+      <svg viewBox="0 0 60 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 32 15 4l9 20c3 7 9 8 16 8h4c14 0 15-14 3-14h-5C30 18 30 4 43 4h11M8 22h15"/>
+      </svg>
+    </div>
     <h1>Abhishek Singh</h1>
     <p class="role">Software Development Engineer</p>
     <p class="bio">I build scalable backend systems, full-stack applications and AI-powered solutions.</p>
@@ -197,22 +225,22 @@
       <ul>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect width="24" height="24" rx="3" fill="#3178c6"/>
-            <path fill="none" stroke="white" stroke-width="2.3" d="M4 11h9m-4.5 0v10M21 12q-1-1.3-3.2-1.3c-4 0-4 3.8 0 4.8s4 4.7 0 4.7q-2.4 0-3.6-1.7"/>
+            <rect width="24" height="24" rx="3" fill="currentColor"/>
+            <path fill="none" stroke="var(--surface)" stroke-width="2.3" d="M4 11h9m-4.5 0v10M21 12q-1-1.3-3.2-1.3c-4 0-4 3.8 0 4.8s4 4.7 0 4.7q-2.4 0-3.6-1.7"/>
           </svg>
           TypeScript
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 0 23 6v12l-11 6-11-6V6Z" fill="#338548"/>
-            <path fill="none" stroke="white" stroke-width="2" d="M10 7v7c0 3.5-4 3.5-5 1M19 9q-1-1.3-3-1.3c-3.7 0-3.7 3.5 0 4.3s3.7 4.4 0 4.4q-2.1 0-3.2-1.5"/>
+            <path d="M12 0 23 6v12l-11 6-11-6V6Z" fill="currentColor"/>
+            <path fill="none" stroke="var(--surface)" stroke-width="2" d="M10 7v7c0 3.5-4 3.5-5 1M19 9q-1-1.3-3-1.3c-3.7 0-3.7 3.5 0 4.3s3.7 4.4 0 4.4q-2.1 0-3.2-1.5"/>
           </svg>
           Node.js
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#336791" d="M2 5a10 4 0 0 1 20 0v14a10 4 0 0 1-20 0Z"/>
-            <path fill="none" stroke="white" stroke-width="1.5" d="M2 5a10 4 0 0 0 20 0M2 12a10 4 0 0 0 20 0"/>
+            <path fill="currentColor" d="M2 5a10 4 0 0 1 20 0v14a10 4 0 0 1-20 0Z"/>
+            <path fill="none" stroke="var(--surface)" stroke-width="1.5" d="M2 5a10 4 0 0 0 20 0M2 12a10 4 0 0 0 20 0"/>
           </svg>
           PostgreSQL
         </li>
