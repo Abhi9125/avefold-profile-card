@@ -5,7 +5,7 @@ A responsive profile with a short bio, technical skills, and contact links for A
 ## Features
 
 - The card uses the system theme on first visit and remembers light or dark mode when browser storage is available.
-- GitHub and LinkedIn links open in new tabs. Visitors can also open their email app or use **Copy Email**.
+- Select the email address to open your email app or use the adjacent copy icon to copy the address. GitHub and LinkedIn links open in new tabs.
 - Copying shows a brief confirmation. If clipboard access fails, the card displays a selectable email address.
 - The card supports keyboard navigation, visible focus indicators, screen reader feedback, and reduced motion.
 
@@ -19,7 +19,7 @@ Download or clone the repository, then open `index.html` in a browser. No build 
 
 ## Testing results
 
-Playwright checks passed in Chrome, Brave, Firefox, and WebKit at 19 viewport sizes from 320 to 1920 pixels wide in both themes.
+Playwright layout checks passed in Chrome, Brave, Firefox, and WebKit at 23 viewport sizes from 320 to 1920 pixels wide in both themes.
 
 - Verified theme persistence, blocked storage, clipboard success and failure, repeated clicks, keyboard navigation, and touch controls.
 - All 32 automated axe-core scans passed across the default, copying, copied, and manual-copy states.
