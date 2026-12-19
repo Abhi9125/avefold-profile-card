@@ -4,6 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Abhishek Singh — Software Development Engineer</title>
+  <script>
+    // Choose the theme before the browser can paint the card.
+    let preference;
+    try {
+      preference = localStorage.getItem('profile-theme');
+    } catch { /* Use the system preference when storage is blocked. */ }
+    const initiallyDark = preference === 'dark' ||
+      (preference !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.classList.toggle('dark', initiallyDark);
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -211,6 +221,15 @@
       font-weight: 600;
     }
 
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
     .manual-copy {
       margin-top: 12px;
       color: var(--body);
@@ -336,35 +355,27 @@
           Email
         </a>
       </nav>
-      <button class="copy-email" type="button">
+      <button class="copy-email" type="button" aria-label="Copy Email">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <rect x="8" y="8" width="13" height="13" rx="2"/>
           <path d="M15 4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/>
         </svg>
-        <span aria-live="polite">Copy Email</span>
+        <span aria-hidden="true">Copy Email</span>
       </button>
+      <p id="copy-status" class="visually-hidden" role="status" aria-atomic="true"></p>
       <div class="manual-copy" hidden>
-        <label for="email-address">Automatic copy failed. Copy this address manually.</label>
-        <input id="email-address" type="text" readonly>
+        <label id="copy-help" for="email-address">Automatic copy failed. Copy this address manually.</label>
+        <input id="email-address" type="text" aria-label="Email address" aria-describedby="copy-help" readonly>
       </div>
     </section>
   </main>
   <script>
     const toggle = document.querySelector('.theme-toggle');
-    function setDarkMode(enabled) {
-      document.documentElement.classList.toggle('dark', enabled);
-      toggle.setAttribute('aria-pressed', String(enabled));
-    }
-
-    let preference;
-    try {
-      preference = localStorage.getItem('profile-theme');
-    } catch { /* Storage may be blocked when opening a local file. */ }
-    setDarkMode(preference ? preference === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+    toggle.setAttribute('aria-pressed', String(initiallyDark));
 
     toggle.addEventListener('click', () => {
-      const enabled = toggle.getAttribute('aria-pressed') !== 'true';
-      setDarkMode(enabled);
+      const enabled = document.documentElement.classList.toggle('dark');
+      toggle.setAttribute('aria-pressed', String(enabled));
       try {
         localStorage.setItem('profile-theme', enabled ? 'dark' : 'light');
       } catch { /* The toggle still works for this visit. */ }
@@ -372,6 +383,7 @@
 
     const copyButton = document.querySelector('.copy-email');
     const copyLabel = copyButton.querySelector('span');
+    const copyStatus = document.querySelector('#copy-status');
     const manualCopy = document.querySelector('.manual-copy');
     const address = document.querySelector('#email-address');
     address.value = document.querySelector('a[href^="mailto:"]').href.slice('mailto:'.length);
@@ -382,13 +394,16 @@
       if (copying) return;
       copying = true;
       clearTimeout(resetTimer);
+      copyStatus.textContent = '';
       copyLabel.textContent = 'Copying…';
       try {
         await navigator.clipboard.writeText(address.value);
         manualCopy.hidden = true;
         copyLabel.textContent = 'Copied!';
+        copyStatus.textContent = 'Email address copied to clipboard.';
         resetTimer = setTimeout(() => {
           copyLabel.textContent = 'Copy Email';
+          copyStatus.textContent = '';
         }, 1800);
       } catch {
         copyLabel.textContent = 'Copy Email';
@@ -397,6 +412,8 @@
         if (document.activeElement === copyButton || document.activeElement === document.body) {
           address.focus();
           address.select();
+        } else {
+          copyStatus.textContent = document.querySelector('#copy-help').textContent;
         }
       } finally {
         copying = false;
