@@ -62,6 +62,11 @@
     }
 
     button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .theme-toggle {
       position: absolute;
       top: 16px;
       right: 16px;
@@ -74,7 +79,6 @@
       color: var(--body);
       border: 1px solid var(--line);
       border-radius: 50%;
-      cursor: pointer;
     }
 
     .night, .dark .day { display: none }
@@ -165,12 +169,14 @@
 
     li svg { width: 17px; height: 17px; color: var(--body) }
 
+    .contact h2 { margin-bottom: 4px }
+
     nav {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 0 24px;
-      margin-top: 16px;
+      margin-bottom: 10px;
     }
 
     nav a {
@@ -189,16 +195,50 @@
     nav svg { width: 17px; height: 17px }
     nav a:is(:hover, :focus-visible) { text-decoration: underline }
 
+    .copy-email {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px;
+      color: var(--accent);
+      background: var(--tint);
+      border: 1px solid var(--ring);
+      border-radius: 10px;
+      font-size: .875rem;
+      font-weight: 600;
+    }
+
+    .manual-copy {
+      margin-top: 12px;
+      color: var(--body);
+      font-size: .875rem;
+    }
+
+    .manual-copy input {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 6px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font: 1rem/1.5 system-ui, sans-serif;
+      text-align: center;
+    }
+
     @media (max-width: 470px) {
       main { padding: 32px 18px 16px; border-radius: 20px }
-      button { top: 12px; right: 12px }
+      .theme-toggle { top: 12px; right: 12px }
       .avatar { width: 84px; margin-bottom: 18px }
       .role, .bio { font-size: .9375rem }
       section { margin-top: 24px }
       ul { gap: 6px }
       li { font-size: .8125rem; padding: 7px 9px; gap: 5px }
       li svg { width: 15px; height: 15px }
-      nav { gap: 0 14px; margin-top: 12px }
+      nav { gap: 0 14px }
       nav a { font-size: .8125rem; gap: 5px }
     }
 
@@ -209,11 +249,12 @@
     }
 
     @media (hover: hover) {
-      button:hover {
+      .theme-toggle:hover {
         color: var(--accent);
         background: var(--tint);
         border-color: var(--ring);
       }
+      .copy-email:hover { border-color: var(--accent) }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -225,13 +266,13 @@
     }
 
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      button:hover:not(:active) svg { transform: rotate(-12deg) }
+      .theme-toggle:hover:not(:active) svg { transform: rotate(-12deg) }
     }
   </style>
 </head>
 <body>
   <main>
-    <button type="button" aria-label="Dark mode" aria-pressed="false">
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path class="day" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/>
         <g class="night"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
@@ -272,30 +313,44 @@
         </li>
       </ul>
     </section>
-    <nav aria-label="Contact">
-      <a href="https://github.com/Abhi9125" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.6 8.5c-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.3 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/>
+    <section class="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <nav aria-label="Contact">
+        <a href="https://github.com/Abhi9125" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.6 8.5c-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.3 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/>
+          </svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/abhisheksingh188" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2ZM6.5 4A1.9 1.9 0 1 0 6.5 7.8 1.9 1.9 0 1 0 6.5 4ZM5 9.5V20h3V9.5Zm5.3 0V20h3.2v-5.4c0-3.1 3.5-3.2 3.5-.1V20h3.2v-6.2c0-5-4.8-5.6-6.8-3.1V9.5Z"/>
+          </svg>
+          LinkedIn
+        </a>
+        <a href="mailto:abhi.singh3132@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3"/>
+            <path d="m3 6 9 7 9-7"/>
+          </svg>
+          Email
+        </a>
+      </nav>
+      <button class="copy-email" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <rect x="8" y="8" width="13" height="13" rx="2"/>
+          <path d="M15 4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/>
         </svg>
-        GitHub
-      </a>
-      <a href="https://www.linkedin.com/in/abhisheksingh188/" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2ZM6.5 4A1.9 1.9 0 1 0 6.5 7.8 1.9 1.9 0 1 0 6.5 4ZM5 9.5V20h3V9.5Zm5.3 0V20h3.2v-5.4c0-3.1 3.5-3.2 3.5-.1V20h3.2v-6.2c0-5-4.8-5.6-6.8-3.1V9.5Z"/>
-        </svg>
-        LinkedIn
-      </a>
-      <a href="mailto:abhi.singh3132@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="4" width="20" height="16" rx="3"/>
-          <path d="m3 6 9 7 9-7"/>
-        </svg>
-        Email
-      </a>
-    </nav>
+        <span aria-live="polite">Copy Email</span>
+      </button>
+      <div class="manual-copy" hidden>
+        <label for="email-address">Automatic copy failed. Copy this address manually.</label>
+        <input id="email-address" type="text" readonly>
+      </div>
+    </section>
   </main>
   <script>
-    const toggle = document.querySelector('button');
+    const toggle = document.querySelector('.theme-toggle');
     function setDarkMode(enabled) {
       document.documentElement.classList.toggle('dark', enabled);
       toggle.setAttribute('aria-pressed', String(enabled));
@@ -313,6 +368,39 @@
       try {
         localStorage.setItem('profile-theme', enabled ? 'dark' : 'light');
       } catch { /* The toggle still works for this visit. */ }
+    });
+
+    const copyButton = document.querySelector('.copy-email');
+    const copyLabel = copyButton.querySelector('span');
+    const manualCopy = document.querySelector('.manual-copy');
+    const address = document.querySelector('#email-address');
+    address.value = document.querySelector('a[href^="mailto:"]').href.slice('mailto:'.length);
+    let resetTimer;
+    let copying = false;
+
+    copyButton.addEventListener('click', async () => {
+      if (copying) return;
+      copying = true;
+      clearTimeout(resetTimer);
+      copyLabel.textContent = 'Copying…';
+      try {
+        await navigator.clipboard.writeText(address.value);
+        manualCopy.hidden = true;
+        copyLabel.textContent = 'Copied!';
+        resetTimer = setTimeout(() => {
+          copyLabel.textContent = 'Copy Email';
+        }, 1800);
+      } catch {
+        copyLabel.textContent = 'Copy Email';
+        manualCopy.hidden = false;
+        // A permission prompt may finish after the user has moved on.
+        if (document.activeElement === copyButton || document.activeElement === document.body) {
+          address.focus();
+          address.select();
+        }
+      } finally {
+        copying = false;
+      }
     });
   </script>
 </body>
